@@ -4,11 +4,18 @@ module AwsSnsManager
   # = AwsSnsManager::Config
   module Config
     @model = 'PushEndpoint'
+    @content_available_on_alerts = true
     class << self
       # Configuration option to specify a model
       # you want to use AwsSnsManager to work with.
       # Default: PushEndpoint
       attr_accessor :model
+
+      # Whether the pushes users see (:normal, :nosound) carry
+      # content-available. With it, iOS can launch the app in the
+      # background when the push arrives. :silent pushes always carry it.
+      # Default: true
+      attr_accessor :content_available_on_alerts
     end
   end
 end
