@@ -19,29 +19,7 @@ describe AwsSnsManager::Client do
       JSON.parse(message[platform])['aps']
     end
 
-    context 'when content_available_on_alerts is true (default)' do
-      it 'adds content-available to every type' do
-        expect(aps(:normal)).to eq(
-          'alert' => alert, 'sound' => 'default', 'badge' => 1,
-          'mutable-content' => 1, 'content-available' => 1
-        )
-        expect(aps(:nosound)).to eq(
-          'alert' => alert, 'badge' => 1,
-          'mutable-content' => 1, 'content-available' => 1
-        )
-        expect(aps(:silent)).to eq(
-          'mutable-content' => 1, 'content-available' => 1
-        )
-      end
-    end
-
-    context 'when content_available_on_alerts is false' do
-      before do
-        AwsSnsManager.config do |config|
-          config.content_available_on_alerts = false
-        end
-      end
-
+    context 'when content_available_on_alerts is false (default)' do
       it 'omits content-available from the pushes users see' do
         %i[prod dev].each do |env|
           expect(aps(:normal, env)).to eq(
@@ -58,6 +36,30 @@ describe AwsSnsManager::Client do
         expect(aps(:silent)).to eq(
           'mutable-content' => 1, 'content-available' => 1
         )
+      end
+    end
+
+    context 'when content_available_on_alerts is true' do
+      before do
+        AwsSnsManager.config do |config|
+          config.content_available_on_alerts = true
+        end
+      end
+
+      it 'adds content-available to every type' do
+        %i[prod dev].each do |env|
+          expect(aps(:normal, env)).to eq(
+            'alert' => alert, 'sound' => 'default', 'badge' => 1,
+            'mutable-content' => 1, 'content-available' => 1
+          )
+          expect(aps(:nosound, env)).to eq(
+            'alert' => alert, 'badge' => 1,
+            'mutable-content' => 1, 'content-available' => 1
+          )
+          expect(aps(:silent, env)).to eq(
+            'mutable-content' => 1, 'content-available' => 1
+          )
+        end
       end
     end
   end

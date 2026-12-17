@@ -11,8 +11,8 @@ describe AwsSnsManager::Config do
   end
 
   describe '.content_available_on_alerts' do
-    it 'defaults to true' do
-      expect(AwsSnsManager::Config.content_available_on_alerts).to be true
+    it 'defaults to false' do
+      expect(AwsSnsManager::Config.content_available_on_alerts).to be false
     end
   end
 end
