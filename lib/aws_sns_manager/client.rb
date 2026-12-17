@@ -58,9 +58,8 @@ module AwsSnsManager
           },
           sound: options.delete(:sound),
           badge: 1,
-          'mutable-content': 1,
-          'content-available': 1
-        }
+          'mutable-content': 1
+        }.merge(alert_content_available)
       }
       base.merge(options)
     end
@@ -86,9 +85,8 @@ module AwsSnsManager
             body: text
           },
           badge: 1,
-          'mutable-content': 1,
-          'content-available': 1
-        }
+          'mutable-content': 1
+        }.merge(alert_content_available)
       }
       base.merge(options)
     end
@@ -105,6 +103,12 @@ module AwsSnsManager
     end
 
     private
+
+    def alert_content_available
+      return {} unless Config.content_available_on_alerts
+
+      { 'content-available': 1 }
+    end
 
     def dev_json(data, gcm_paylod)
       { default: data.to_json, APNS_SANDBOX: data.to_json, GCM: gcm_paylod.to_json }

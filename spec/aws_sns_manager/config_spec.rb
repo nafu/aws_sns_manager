@@ -9,4 +9,10 @@ describe AwsSnsManager::Config do
       expect(AwsSnsManager::Config.model).to eq('PushEndpoint')
     end
   end
+
+  describe '.content_available_on_alerts' do
+    it 'defaults to false' do
+      expect(AwsSnsManager::Config.content_available_on_alerts).to be false
+    end
+  end
 end
