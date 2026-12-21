@@ -2,5 +2,5 @@
 
 # = AwsSnsManager::VERSION
 module AwsSnsManager
-  VERSION = '0.0.5'
+  VERSION = '0.0.7'
 end
